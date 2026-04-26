@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Read(//Users/sahil_ali/Documents/**)",
+      "Read(//Users/sahil_ali/**)",
+      "WebFetch(domain:game8.co)",
+      "WebFetch(domain:play.limitlesstcg.com)",
+      "Bash(npx --version)",
+      "Bash(npx create-next-app@latest . --typescript --tailwind --eslint --app --src-dir --use-npm --no-turbopack --import-alias \"@/*\")"
+    ]
+  }
+}
