@@ -52,3 +52,5 @@ yarn-error.log*
 CLAUDE.md
 .claude/
 next-env.d.ts
+CLAUDE.md
+.claude/settings.local.json
