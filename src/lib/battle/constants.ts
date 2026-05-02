@@ -1,0 +1,11 @@
+export const MAX_BENCH = 3;
+export const DECK_SIZE = 20;
+export const OPENING_HAND_SIZE = 5;
+export const WIN_POINTS = 3;
+export const EX_KO_POINTS = 2;
+export const REGULAR_KO_POINTS = 1;
+export const WEAKNESS_BONUS = 20;
+export const ENERGY_PER_TURN = 1;
+export const MAX_SUPPORTERS_PER_TURN = 1;
+export const POISON_DAMAGE = 10;
+export const BURN_DAMAGE = 20;

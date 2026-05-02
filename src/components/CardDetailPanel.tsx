@@ -44,12 +44,12 @@ export function CardDetailPanel({
       />
       <div className="fixed right-0 top-0 h-screen w-96 bg-[var(--sidebar)] border-l border-[var(--border)] z-50 flex flex-col overflow-y-auto shadow-2xl">
         <div className="flex items-center justify-between p-4 border-b border-[var(--border)]">
-          <h2 className="text-lg font-semibold text-white">
+          <h2 className="text-lg font-semibold text-[var(--foreground)]">
             {card?.name ?? cardId}
           </h2>
           <button
             onClick={onClose}
-            className="text-[var(--muted)] hover:text-white text-xl transition-colors w-8 h-8 flex items-center justify-center"
+            className="text-[var(--muted)] hover:text-[var(--foreground)] text-xl transition-colors w-8 h-8 flex items-center justify-center"
           >
             ✕
           </button>
@@ -108,7 +108,7 @@ function DetailRow({
     <div className="flex justify-between items-center py-2 border-b border-[var(--border)]/50">
       <span className="text-sm text-[var(--muted)]">{label}</span>
       <span
-        className={`text-sm text-white ${mono ? "font-mono" : ""}`}
+        className={`text-sm text-[var(--foreground)] ${mono ? "font-mono" : ""}`}
       >
         {value ?? "-"}
       </span>

@@ -162,17 +162,24 @@ export default function PacksPage() {
     alert(`Pack created with ${data.cards_added} cards from DB`);
   };
 
+  function progressColor(pct: number) {
+    if (pct === 100) return "#16a34a";
+    if (pct >= 75) return "#ca8a04";
+    if (pct >= 50) return "#2563eb";
+    return "#6b7280";
+  }
+
   return (
     <div>
-      <h1 className="text-2xl font-bold text-white mb-8">Pack Completion</h1>
+      <h1 className="text-xl font-semibold tracking-tight text-[var(--foreground)] mb-6">Pack Completion</h1>
 
-      <div className="flex gap-4 items-end mb-6">
+      <div className="flex items-end gap-4 mb-6">
         <div>
-          <label className="block text-sm text-[var(--muted)] mb-1">Person</label>
+          <label className="block text-[11px] text-[var(--muted)] uppercase tracking-widest mb-1.5">Person</label>
           <select
             value={selectedPerson ?? ""}
             onChange={(e) => setSelectedPerson(parseInt(e.target.value))}
-            className="px-4 py-2 bg-[var(--card-bg)] border border-[var(--border)] rounded-lg text-white focus:outline-none focus:border-[var(--accent)]"
+            className="px-4 py-2 bg-[var(--card-bg)] backdrop-blur-sm border border-[var(--border)] rounded-lg text-sm text-[var(--foreground)] focus:outline-none focus:border-[var(--accent)]"
           >
             <option value="" disabled>Select person...</option>
             {persons.map((p) => (
@@ -182,69 +189,62 @@ export default function PacksPage() {
         </div>
       </div>
 
-      <form onSubmit={createPack} className="flex gap-3 mb-4">
-        <input
-          type="text"
-          value={newPackExpansion}
-          onChange={(e) => { setNewPackExpansion(e.target.value); setCreateError(""); }}
-          placeholder="Expansion code (e.g. B2b)"
-          className="w-36 px-4 py-2 bg-[var(--card-bg)] border border-[var(--border)] rounded-lg text-white placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--accent)] font-mono"
-        />
-        <input
-          type="text"
-          value={newPackName}
-          onChange={(e) => { setNewPackName(e.target.value); setCreateError(""); }}
-          placeholder="Pack name (e.g. Mega Shine)"
-          className="flex-1 px-4 py-2 bg-[var(--card-bg)] border border-[var(--border)] rounded-lg text-white placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--accent)]"
-        />
-        <button
-          type="submit"
-          className="px-6 py-2 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white rounded-lg transition-colors"
-        >
-          Create Pack
-        </button>
-      </form>
-
-      {createError && (
-        <p className="text-[var(--danger)] text-sm mb-4">{createError}</p>
-      )}
-
-      <form onSubmit={importPack} className="flex gap-3 mb-6">
-        <input
-          type="url"
-          value={importUrl}
-          onChange={(e) => setImportUrl(e.target.value)}
-          placeholder="Import pack from game8.co URL..."
-          className="flex-1 px-4 py-2 bg-[var(--card-bg)] border border-[var(--border)] rounded-lg text-white placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--accent)]"
-        />
-        <button
-          type="submit"
-          disabled={importing}
-          className="px-6 py-2 bg-[var(--warning)] hover:brightness-110 disabled:opacity-50 text-black font-medium rounded-lg transition-all"
-        >
-          {importing ? "Importing..." : "Import Pack"}
-        </button>
-      </form>
+      <div className="bg-[var(--card-bg)] backdrop-blur-sm border border-[var(--border)] rounded-xl p-4 mb-6 space-y-3">
+        <form onSubmit={createPack} className="flex gap-2 items-center">
+          <input
+            type="text"
+            value={newPackExpansion}
+            onChange={(e) => { setNewPackExpansion(e.target.value); setCreateError(""); }}
+            placeholder="Code (e.g. B2b)"
+            className="w-28 px-3 py-2 bg-[var(--background)]/50 border border-[var(--border)] rounded-lg text-sm text-[var(--foreground)] placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--accent)] font-mono"
+          />
+          <input
+            type="text"
+            value={newPackName}
+            onChange={(e) => { setNewPackName(e.target.value); setCreateError(""); }}
+            placeholder="Pack name"
+            className="flex-1 px-3 py-2 bg-[var(--background)]/50 border border-[var(--border)] rounded-lg text-sm text-[var(--foreground)] placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--accent)]"
+          />
+          <button type="submit" className="px-4 py-2 bg-[var(--accent)] text-white text-sm rounded-lg hover:opacity-90 transition-opacity active:scale-[0.98]">
+            Create
+          </button>
+        </form>
+        <form onSubmit={importPack} className="flex gap-2 items-center">
+          <input
+            type="url"
+            value={importUrl}
+            onChange={(e) => setImportUrl(e.target.value)}
+            placeholder="Import pack from game8.co URL..."
+            className="flex-1 px-3 py-2 bg-[var(--background)]/50 border border-[var(--border)] rounded-lg text-sm text-[var(--foreground)] placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--accent)]"
+          />
+          <button
+            type="submit"
+            disabled={importing}
+            className="px-4 py-2 bg-[var(--foreground)] text-[var(--background)] text-sm rounded-lg hover:opacity-90 disabled:opacity-40 transition-opacity active:scale-[0.98]"
+          >
+            {importing ? "Importing..." : "Import"}
+          </button>
+        </form>
+        {createError && <p className="text-red-600 text-sm">{createError}</p>}
+      </div>
 
       {importProgress && (
-        <div className="mb-6 bg-[var(--card-bg)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+        <div className="bg-[var(--card-bg)] backdrop-blur-sm border border-[var(--border)] rounded-xl p-4 mb-6 space-y-2">
           <div className="flex items-center justify-between text-sm">
-            <span className="text-white font-medium">{importProgress.phase}</span>
+            <span className="text-[var(--foreground)] font-medium">{importProgress.phase}</span>
             {importProgress.total > 0 && (
-              <span className="text-[var(--muted)]">{importProgress.current}/{importProgress.total}</span>
+              <span className="text-[var(--muted)] text-xs font-mono">{importProgress.current}/{importProgress.total}</span>
             )}
           </div>
           {importProgress.packName && (
             <p className="text-sm text-[var(--accent)]">{importProgress.packName}</p>
           )}
           {importProgress.total > 0 && (
-            <div className="flex items-center gap-2">
-              <div className="flex-1 h-1.5 bg-[var(--border)] rounded-full overflow-hidden">
-                <div
-                  className="h-full bg-[var(--accent)] rounded-full transition-all"
-                  style={{ width: `${(importProgress.current / importProgress.total) * 100}%` }}
-                />
-              </div>
+            <div className="h-1.5 bg-[var(--border)] rounded-full overflow-hidden">
+              <div
+                className="h-full bg-[var(--accent)] rounded-full transition-all"
+                style={{ width: `${(importProgress.current / importProgress.total) * 100}%` }}
+              />
             </div>
           )}
           {importProgress.currentCard && (
@@ -254,106 +254,110 @@ export default function PacksPage() {
       )}
 
       {loading ? (
-        <div className="text-[var(--muted)]">Loading...</div>
+        <div className="text-[var(--muted)] text-sm">Loading...</div>
       ) : packs.length === 0 ? (
-        <p className="text-[var(--muted)]">No packs imported yet. Paste a game8 pack URL above.</p>
+        <p className="text-[var(--muted)] text-sm">No packs imported yet.</p>
       ) : (
-        <div className="space-y-3">
-          {packs.map((pack) => (
-            <div
-              key={pack.pack_id}
-              className={`bg-[var(--card-bg)] border rounded-xl overflow-hidden ${
-                pack.pack_id === recommendedId
-                  ? "border-[var(--warning)]/50"
-                  : pack.percentage === 100
-                  ? "border-[var(--success)]/30"
-                  : "border-[var(--border)]"
-              }`}
-            >
-              <button
-                onClick={() => toggleExpand(pack.pack_id)}
-                className="w-full px-5 py-4 flex items-center gap-4 hover:bg-[var(--border)]/20 transition-colors"
+        <div className="space-y-2">
+          {packs.map((pack) => {
+            const isExpanded = expanded.has(pack.pack_id);
+            const isRecommended = pack.pack_id === recommendedId;
+            const isDone = pack.percentage === 100;
+            const color = progressColor(pack.percentage);
+
+            return (
+              <div
+                key={pack.pack_id}
+                className="bg-[var(--card-bg)] backdrop-blur-sm border border-[var(--border)] rounded-xl overflow-hidden transition-all duration-200"
               >
-                {pack.pack_id === recommendedId && (
-                  <span className="text-xs px-2 py-0.5 bg-[var(--warning)]/20 text-[var(--warning)] rounded font-medium">
-                    Open Next
-                  </span>
-                )}
-                {pack.percentage === 100 && (
-                  <span className="text-[var(--success)] text-lg">✓</span>
-                )}
-                <div className="flex-1 text-left">
-                  <span className="text-white font-medium">{pack.pack_name}</span>
-                  <span className="text-[var(--muted)] text-xs ml-2">({pack.expansion})</span>
-                </div>
-                <div className="w-36 h-2 bg-[var(--border)] rounded-full overflow-hidden">
-                  <div
-                    className="h-full rounded-full transition-all"
-                    style={{
-                      width: `${pack.percentage}%`,
-                      backgroundColor:
-                        pack.percentage === 100
-                          ? "var(--success)"
-                          : pack.percentage >= 75
-                          ? "var(--warning)"
-                          : pack.percentage >= 50
-                          ? "var(--accent)"
-                          : "var(--muted)",
-                    }}
-                  />
-                </div>
-                <span className="text-sm font-mono text-[var(--muted)] w-24 text-right">
-                  {pack.owned}/{pack.total} ({pack.percentage}%)
-                </span>
-                <span className="text-[var(--muted)] text-sm">
-                  {expanded.has(pack.pack_id) ? "▲" : "▼"}
-                </span>
-              </button>
-
-              {expanded.has(pack.pack_id) && pack.missing.length > 0 && (
-                <div className="px-5 pb-4 border-t border-[var(--border)]">
-                  <p className="text-sm text-[var(--muted)] py-3">
-                    Missing {pack.missing.length} cards:
-                  </p>
-                  <div className="grid grid-cols-6 gap-2">
-                    {pack.missing.map((card) => (
-                      <div
-                        key={card.card_id}
-                        className="relative cursor-pointer group"
-                        onClick={() => setSelectedCard(card.card_id)}
-                      >
-                        {card.is_exclusive && (
-                          <span className="absolute top-1 left-1 z-10 bg-[var(--warning)]/80 text-black text-[9px] font-bold px-1 rounded">
-                            EX
-                          </span>
-                        )}
-                        {card.card_image ? (
-                          <img
-                            src={card.card_image}
-                            alt={card.card_name ?? card.card_id}
-                            className="w-full rounded-lg opacity-50 group-hover:opacity-80 transition-opacity"
-                          />
-                        ) : (
-                          <div className="w-full aspect-[215/300] bg-[var(--border)] rounded-lg flex items-center justify-center text-[var(--muted)] text-xs opacity-50">
-                            ?
-                          </div>
-                        )}
-                        <p className="text-[var(--muted)] text-xs mt-1 text-center truncate">
-                          {card.card_name ?? card.card_id}
-                        </p>
-                      </div>
-                    ))}
+                <button
+                  onClick={() => toggleExpand(pack.pack_id)}
+                  className="w-full px-5 py-3.5 flex items-center gap-3 hover:bg-[var(--border)]/50 transition-colors"
+                >
+                  {isRecommended && (
+                    <span className="text-[10px] uppercase tracking-wider font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 border border-amber-200">
+                      Next
+                    </span>
+                  )}
+                  {isDone && (
+                    <span className="text-[10px] uppercase tracking-wider font-semibold px-2 py-0.5 rounded-full bg-green-100 text-green-700 border border-green-200">
+                      Done
+                    </span>
+                  )}
+                  <div className="flex-1 text-left">
+                    <span className="text-sm font-medium text-[var(--foreground)]">{pack.pack_name}</span>
+                    <span className="text-xs text-[var(--muted)] ml-2 font-mono">{pack.expansion}</span>
                   </div>
-                </div>
-              )}
+                  <div className="w-32 h-2 bg-[var(--border)] rounded-full overflow-hidden">
+                    <div
+                      className="h-full rounded-full transition-all duration-500"
+                      style={{ width: `${pack.percentage}%`, backgroundColor: color }}
+                    />
+                  </div>
+                  <span className="text-xs font-mono text-[var(--muted)] w-24 text-right">
+                    {pack.owned}/{pack.total}
+                    <span className="ml-1 text-[var(--muted)]">{pack.percentage}%</span>
+                  </span>
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 14 14"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    className={`text-[var(--muted)] transition-transform duration-200 ${isExpanded ? "rotate-180" : ""}`}
+                  >
+                    <path d="M3.5 5.25L7 8.75L10.5 5.25" />
+                  </svg>
+                </button>
 
-              {expanded.has(pack.pack_id) && pack.missing.length === 0 && (
-                <div className="px-5 pb-4 border-t border-[var(--border)]">
-                  <p className="text-sm text-[var(--success)] py-3">All cards collected!</p>
-                </div>
-              )}
-            </div>
-          ))}
+                {isExpanded && pack.missing.length > 0 && (
+                  <div className="px-5 pb-4 border-t border-[var(--border)]">
+                    <p className="text-xs text-[var(--muted)] py-3">
+                      Missing {pack.missing.length} card{pack.missing.length !== 1 ? "s" : ""}
+                    </p>
+                    <div className="grid grid-cols-6 gap-3">
+                      {pack.missing.map((card) => (
+                        <div
+                          key={card.card_id}
+                          className="cursor-pointer group"
+                          onClick={() => setSelectedCard(card.card_id)}
+                        >
+                          <div className="relative rounded-lg overflow-hidden border border-[var(--border)] group-hover:border-[var(--accent)] transition-colors">
+                            {card.is_exclusive && (
+                              <span className="absolute top-1 left-1 z-10 bg-amber-500 text-white text-[8px] font-bold px-1 rounded">
+                                EX
+                              </span>
+                            )}
+                            {card.card_image ? (
+                              <img
+                                src={card.card_image}
+                                alt={card.card_name ?? card.card_id}
+                                className="w-full opacity-60 group-hover:opacity-100 transition-opacity duration-200"
+                              />
+                            ) : (
+                              <div className="w-full aspect-[215/300] bg-[var(--border)] flex items-center justify-center text-[var(--muted)] text-xs">
+                                ?
+                              </div>
+                            )}
+                          </div>
+                          <p className="text-[var(--foreground)] text-[10px] mt-1.5 text-center truncate font-medium">
+                            {card.card_name ?? card.card_id}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {isExpanded && pack.missing.length === 0 && (
+                  <div className="px-5 pb-4 border-t border-[var(--border)]">
+                    <p className="text-sm text-green-600 py-3 font-medium">All cards collected</p>
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </div>
       )}
 

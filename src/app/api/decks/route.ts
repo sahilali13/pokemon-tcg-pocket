@@ -13,6 +13,7 @@ export async function GET() {
         quantity: deckCards.quantity,
         card_name: cards.name,
         card_image: cards.image_url,
+        card_type: cards.type,
       })
       .from(deckCards)
       .leftJoin(cards, eq(deckCards.card_id, cards.id))
@@ -21,7 +22,18 @@ export async function GET() {
 
     const totalCards = dCards.reduce((sum, c) => sum + c.quantity, 0);
 
-    return { ...deck, cards: dCards, total_cards: totalCards };
+    const typeCounts: Record<string, number> = {};
+    const trainerTypes = ["Supporter", "Item", "Stadium", "Pokemon Tool"];
+    for (const c of dCards) {
+      if (c.card_type && !trainerTypes.includes(c.card_type)) {
+        typeCounts[c.card_type] = (typeCounts[c.card_type] ?? 0) + c.quantity;
+      }
+    }
+    const sortedTypes = Object.entries(typeCounts).sort((a, b) => b[1] - a[1]);
+    const primary_type = sortedTypes[0]?.[0] ?? null;
+    const secondary_type = sortedTypes[1]?.[0] ?? null;
+
+    return { ...deck, cards: dCards, total_cards: totalCards, primary_type, secondary_type };
   });
 
   return NextResponse.json(result);

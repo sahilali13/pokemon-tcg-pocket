@@ -130,7 +130,7 @@ export default function CollectionPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold text-white mb-8">Collection</h1>
+      <h1 className="text-2xl font-bold text-[var(--foreground)] mb-8">Collection</h1>
 
       <div className="flex gap-3 mb-6 items-end">
         <div>
@@ -138,7 +138,7 @@ export default function CollectionPage() {
           <select
             value={selectedPerson ?? ""}
             onChange={(e) => setSelectedPerson(parseInt(e.target.value))}
-            className="px-4 py-2 bg-[var(--card-bg)] border border-[var(--border)] rounded-lg text-white focus:outline-none focus:border-[var(--accent)]"
+            className="px-4 py-2 bg-[var(--card-bg)] border border-[var(--border)] rounded-lg text-[var(--foreground)] focus:outline-none focus:border-[var(--accent)]"
           >
             <option value="" disabled>
               Select person...
@@ -156,11 +156,11 @@ export default function CollectionPage() {
             value={newPersonName}
             onChange={(e) => setNewPersonName(e.target.value)}
             placeholder="New person..."
-            className="px-4 py-2 bg-[var(--card-bg)] border border-[var(--border)] rounded-lg text-white placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--accent)]"
+            className="px-4 py-2 bg-[var(--card-bg)] border border-[var(--border)] rounded-lg text-[var(--foreground)] placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--accent)]"
           />
           <button
             type="submit"
-            className="px-4 py-2 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white rounded-lg transition-colors"
+            className="px-4 py-2 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--foreground)] rounded-lg transition-colors"
           >
             Add
           </button>
@@ -208,8 +208,8 @@ export default function CollectionPage() {
                       onClick={() => setSortBy(s)}
                       className={`px-3 py-1 text-xs rounded transition-colors ${
                         sortBy === s
-                          ? "bg-[var(--accent)] text-white"
-                          : "bg-[var(--border)] text-[var(--muted)] hover:text-white"
+                          ? "bg-[var(--accent)] text-[var(--foreground)]"
+                          : "bg-[var(--border)] text-[var(--muted)] hover:text-[var(--foreground)]"
                       }`}
                     >
                       {s === "recent" ? "Recent" : s === "code" ? "Code" : "Rarity"}
@@ -230,16 +230,16 @@ export default function CollectionPage() {
                     >
                       <button
                         onClick={() => updateQty(card.card_id, card.quantity - 1)}
-                        className="w-5 h-5 rounded bg-black/70 hover:bg-[var(--danger)]/50 text-white text-xs flex items-center justify-center transition-colors"
+                        className="w-5 h-5 rounded bg-white/90 hover:bg-red-500 text-gray-800 hover:text-white shadow-sm text-xs flex items-center justify-center transition-colors"
                       >
                         -
                       </button>
-                      <span className="bg-black/70 text-white text-xs font-bold px-1.5 py-0.5 rounded min-w-[20px] text-center">
+                      <span className="bg-white/90 text-gray-800 shadow-sm text-xs font-bold px-1.5 py-0.5 rounded min-w-[20px] text-center">
                         {card.quantity}
                       </span>
                       <button
                         onClick={() => updateQty(card.card_id, card.quantity + 1)}
-                        className="w-5 h-5 rounded bg-black/70 hover:bg-[var(--accent)]/50 text-white text-xs flex items-center justify-center transition-colors"
+                        className="w-5 h-5 rounded bg-white/90 hover:bg-blue-500 text-gray-800 hover:text-white shadow-sm text-xs flex items-center justify-center transition-colors"
                       >
                         +
                       </button>
@@ -255,7 +255,7 @@ export default function CollectionPage() {
                         ?
                       </div>
                     )}
-                    <p className="text-white text-xs font-medium mt-1 text-center truncate">
+                    <p className="text-[var(--foreground)] text-xs font-medium mt-1 text-center truncate">
                       {card.card_name ?? "Unknown"}
                     </p>
                     <p className="text-[var(--muted)] text-xs font-mono text-center">

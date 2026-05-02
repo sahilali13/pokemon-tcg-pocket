@@ -117,13 +117,13 @@ export function CardInput({
             value={input}
             onChange={(e) => { setInput(e.target.value); setError(""); }}
             placeholder={placeholder}
-            className="flex-1 px-4 py-2 bg-[var(--card-bg)] border border-[var(--border)] rounded-lg text-white placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--accent)] font-mono"
+            className="flex-1 px-4 py-2 bg-[var(--card-bg)] border border-[var(--border)] rounded-lg text-[var(--foreground)] placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--accent)] font-mono"
           />
           {quantitySelector && onQuantityChange && (
             <select
               value={quantity}
               onChange={(e) => onQuantityChange(parseInt(e.target.value))}
-              className="px-3 py-2 bg-[var(--card-bg)] border border-[var(--border)] rounded-lg text-white focus:outline-none focus:border-[var(--accent)]"
+              className="px-3 py-2 bg-[var(--card-bg)] border border-[var(--border)] rounded-lg text-[var(--foreground)] focus:outline-none focus:border-[var(--accent)]"
             >
               <option value={1}>x1</option>
               <option value={2}>x2</option>
@@ -132,7 +132,7 @@ export function CardInput({
           <button
             type="submit"
             disabled={disabled || scraping}
-            className="px-6 py-2 bg-[var(--accent)] hover:bg-[var(--accent-hover)] disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-lg transition-colors"
+            className="px-6 py-2 bg-[var(--accent)] hover:bg-[var(--accent-hover)] disabled:opacity-50 disabled:cursor-not-allowed text-[var(--foreground)] rounded-lg transition-colors"
           >
             {scraping ? "Scraping..." : buttonLabel}
           </button>
@@ -148,7 +148,7 @@ export function CardInput({
               value={game8Url}
               onChange={(e) => setGame8Url(e.target.value)}
               placeholder="https://game8.co/games/Pokemon-TCG-Pocket/archives/..."
-              className="flex-1 px-4 py-2 bg-[var(--background)] border border-[var(--border)] rounded-lg text-white placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--accent)]"
+              className="flex-1 px-4 py-2 bg-[var(--background)] border border-[var(--border)] rounded-lg text-[var(--foreground)] placeholder:text-[var(--muted)] focus:outline-none focus:border-[var(--accent)]"
               autoFocus
             />
             <button
@@ -161,7 +161,7 @@ export function CardInput({
             <button
               type="button"
               onClick={cancel}
-              className="px-4 py-2 text-[var(--muted)] hover:text-white border border-[var(--border)] rounded-lg transition-colors"
+              className="px-4 py-2 text-[var(--muted)] hover:text-[var(--foreground)] border border-[var(--border)] rounded-lg transition-colors"
             >
               Cancel
             </button>

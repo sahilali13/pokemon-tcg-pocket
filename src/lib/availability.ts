@@ -8,6 +8,7 @@ export interface DeckAvailability {
   total_cards: number;
   owned_cards: number;
   percentage: number;
+  primary_type: string | null;
   missing: { card_id: string; card_name: string | null; needed: number; owned: number }[];
 }
 
@@ -90,12 +91,23 @@ export function computeAvailability(personId: number): DeckAvailability[] {
       }
     }
 
+    const trainerTypes = ["Supporter", "Item", "Stadium", "Pokemon Tool"];
+    const typeCounts: Record<string, number> = {};
+    for (const dc of dCards) {
+      const card = cardById.get(dc.card_id);
+      if (card?.type && !trainerTypes.includes(card.type)) {
+        typeCounts[card.type] = (typeCounts[card.type] ?? 0) + dc.quantity;
+      }
+    }
+    const primaryType = Object.entries(typeCounts).sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
+
     results.push({
       deck_id: deck.id,
       deck_name: deck.name,
       total_cards: totalCards,
       owned_cards: ownedCards,
       percentage: totalCards > 0 ? Math.round((ownedCards / totalCards) * 100) : 0,
+      primary_type: primaryType,
       missing,
     });
   }

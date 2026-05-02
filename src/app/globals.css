@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0f172a;
-  --foreground: #e2e8f0;
-  --sidebar: #1e293b;
-  --card-bg: #1e293b;
-  --accent: #3b82f6;
-  --accent-hover: #2563eb;
-  --success: #22c55e;
-  --warning: #eab308;
-  --danger: #ef4444;
-  --border: #334155;
-  --muted: #94a3b8;
+  --background: #c4e0f9;
+  --foreground: #1a2a3a;
+  --sidebar: rgba(255, 255, 255, 0.6);
+  --card-bg: rgba(255, 255, 255, 0.55);
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --success: #16a34a;
+  --warning: #d97706;
+  --danger: #dc2626;
+  --border: rgba(0, 0, 0, 0.08);
+  --muted: rgba(0, 0, 0, 0.4);
 }
 
 @theme inline {
@@ -24,5 +24,26 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 60% at 0% 30%, rgba(236, 130, 195, 0.5), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 50% 0%, rgba(130, 210, 255, 0.5), transparent 55%),
+    radial-gradient(ellipse 60% 50% at 100% 40%, rgba(165, 210, 130, 0.4), transparent 55%),
+    radial-gradient(ellipse 50% 45% at 20% 100%, rgba(130, 230, 180, 0.4), transparent 50%),
+    radial-gradient(ellipse 50% 40% at 80% 90%, rgba(255, 200, 100, 0.3), transparent 50%),
+    radial-gradient(ellipse 40% 35% at 50% 50%, rgba(180, 200, 255, 0.3), transparent 50%),
+    #c4e0f9;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 190, 233, 0.12) transparent;
 }

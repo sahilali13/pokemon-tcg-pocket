@@ -160,7 +160,7 @@ export default function DeckDetailPage({
     <div className="max-w-5xl">
       <button
         onClick={() => router.push("/decks")}
-        className="text-[var(--muted)] hover:text-white text-sm mb-4 transition-colors"
+        className="text-[var(--muted)] hover:text-[var(--foreground)] text-sm mb-4 transition-colors"
       >
         ← Back to Decks
       </button>
@@ -171,7 +171,7 @@ export default function DeckDetailPage({
             <input
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="text-2xl font-bold bg-[var(--card-bg)] border border-[var(--border)] rounded px-2 py-1 text-white focus:outline-none focus:border-[var(--accent)]"
+              className="text-2xl font-bold bg-[var(--card-bg)] border border-[var(--border)] rounded px-2 py-1 text-[var(--foreground)] focus:outline-none focus:border-[var(--accent)]"
               onKeyDown={(e) => e.key === "Enter" && saveName()}
               autoFocus
             />
@@ -183,12 +183,20 @@ export default function DeckDetailPage({
             </button>
           </div>
         ) : (
-          <h1
-            className="text-2xl font-bold text-white cursor-pointer hover:text-[var(--accent)]"
-            onClick={() => setEditingName(true)}
-          >
-            {deck.name}
-          </h1>
+          <div className="flex items-center gap-2 group">
+            <h1 className="text-2xl font-bold text-[var(--foreground)]">
+              {deck.name}
+            </h1>
+            <button
+              onClick={() => setEditingName(true)}
+              className="text-[var(--muted)] hover:text-[var(--accent)] transition-colors opacity-0 group-hover:opacity-100"
+              title="Rename deck"
+            >
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M8.5 2.5l3 3M1.5 9.5l6-6 3 3-6 6H1.5v-3z" />
+              </svg>
+            </button>
+          </div>
         )}
         <span
           className={`text-sm font-mono px-2 py-0.5 rounded ${
@@ -227,12 +235,12 @@ export default function DeckDetailPage({
               className="relative group cursor-pointer"
               onClick={() => setSelectedCard(card.card_id)}
             >
-              <span className="absolute top-1.5 left-1.5 z-10 bg-black/70 text-white text-xs font-bold px-1.5 py-0.5 rounded">
+              <span className="absolute top-1.5 left-1.5 z-10 bg-white/90 text-gray-800 shadow-sm text-xs font-bold px-1.5 py-0.5 rounded">
                 x{card.quantity}
               </span>
               <button
                 onClick={(e) => { e.stopPropagation(); removeCard(card.card_id); }}
-                className="absolute top-1.5 right-1.5 z-10 bg-black/70 text-[var(--muted)] hover:text-[var(--danger)] text-xs w-5 h-5 rounded flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                className="absolute top-1.5 right-1.5 z-10 bg-white/90 text-gray-500 shadow-sm hover:text-[var(--danger)] text-xs w-5 h-5 rounded flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
               >
                 ✕
               </button>
@@ -247,7 +255,7 @@ export default function DeckDetailPage({
                   ?
                 </div>
               )}
-              <p className="text-white text-sm font-medium mt-1.5 text-center truncate">
+              <p className="text-[var(--foreground)] text-sm font-medium mt-1.5 text-center truncate">
                 {card.card_name ?? "Unknown"}
               </p>
               <p className="text-[var(--muted)] text-xs font-mono text-center">
