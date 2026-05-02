@@ -3,14 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-function IconBattle() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
-      <path d="M2 14L8 8M14 2L8 8M8 8L12 14M8 8L4 2" />
-    </svg>
-  );
-}
-
 function IconDecks() {
   return (
     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -58,7 +50,6 @@ function IconAvailability() {
 }
 
 const NAV_ITEMS = [
-  { href: "/battle", label: "Battle", icon: IconBattle },
   { href: "/decks", label: "Decks", icon: IconDecks },
   { href: "/cards", label: "Cards", icon: IconCards },
   { href: "/collection", label: "Collection", icon: IconCollection },
